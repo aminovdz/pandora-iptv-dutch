@@ -1,5 +1,5 @@
 ---
-import { Radio, CheckCircle2, Flame, Play } from 'lucide-astro';
+import { Radio, CheckCircle2, Flame } from 'lucide-astro';
 
 const liveMatches = [
   {
@@ -124,122 +124,101 @@ const liveMatches = [
         </div>
       </div>
     </div>
+  </div>
 
-    <!-- Match Visual Showcase & Live Match Grid -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-      
-      <!-- Visual Sports Hero Promo Card -->
-      <div class="lg:col-span-5 relative group overflow-hidden rounded-3xl border border-white/10 shadow-2xl flex flex-col justify-end min-h-[420px]">
-        <img 
-          src="/images/live-sports-action.jpg" 
-          alt="iptv pandora live sport kijken eredivisie formule 1 4k" 
-          class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-          loading="lazy"
-        />
-        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
-        
-        <div class="relative z-10 p-6 md:p-8">
-          <div class="flex items-center gap-2 mb-3">
-            <span class="bg-primary text-white text-[11px] font-black uppercase px-2.5 py-0.5 rounded shadow">Ultra HD 4K</span>
-            <span class="bg-white/20 backdrop-blur-md text-white text-[11px] font-bold px-2 py-0.5 rounded">60 FPS Dedicated Feed</span>
-          </div>
-          
-          <h3 class="text-2xl font-black text-white leading-tight">
-            Eredivisie Toppers & Dutch GP Zandvoort
-          </h3>
-          
-          <p class="text-gray-300 text-xs md:text-sm mt-2 leading-relaxed">
-            Kristalheldere streams direct vanaf de bron. Ervaar de sfeer in De Kuip, de Johan Cruijff ArenA en het circuit van Zandvoort alsof je er zelf bij bent.
-          </p>
+  <!-- Infinite Loop Carousel -->
+  <div class="relative w-full flex overflow-hidden mt-8 select-none group">
+    <!-- Fade overlays -->
+    <div class="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-background/95 to-transparent z-10 pointer-events-none"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-background/95 to-transparent z-10 pointer-events-none"></div>
 
-          <div class="mt-4 pt-4 border-t border-white/15 flex items-center justify-between">
-            <span class="text-xs text-green-400 font-bold flex items-center gap-1.5">
-              <CheckCircle2 class="w-4 h-4" />
-              <span>0.2s Minimale Vertraging</span>
-            </span>
-            <a 
-              href="/#pricing" 
-              class="inline-flex items-center gap-1 text-xs font-black text-white hover:text-primary transition-colors"
-            >
-              <span>Kies Pakket & Kijk Live</span>
-              <Play class="w-3 h-3 fill-current" />
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Real Live Match Cards Grid -->
-      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-        {liveMatches.map((match) => (
-          <div class={`p-5 rounded-2xl border transition-all flex flex-col justify-between ${
+    <div class="flex animate-marquee group-hover:pause w-max">
+      {/* Duplicate array for seamless infinite scroll */}
+      {[...liveMatches, ...liveMatches, ...liveMatches].map((match) => (
+        <a 
+          href="/livescore/"
+          class={`mx-3 w-[320px] p-5 rounded-2xl border transition-all flex flex-col justify-between shrink-0 hover:-translate-y-1 ${
             match.isHot 
               ? 'bg-gradient-to-br from-white/[0.08] to-primary/10 border-primary/40 shadow-[0_0_25px_rgba(174,28,40,0.18)]' 
-              : 'bg-white/5 border-white/10 hover:border-white/20'
-          }`}>
-            
-            <!-- Match Header -->
-            <div>
-              <div class="flex justify-between items-center text-xs mb-3 pb-2.5 border-b border-white/10">
-                <div class="flex items-center gap-1.5 truncate">
-                  {match.isHot && <Flame class="w-3.5 h-3.5 text-primary shrink-0 animate-bounce" />}
-                  <span class="font-black text-gray-300 uppercase tracking-wider truncate text-[11px]">{match.league}</span>
-                </div>
-                
-                <div class="flex items-center gap-2 shrink-0">
-                  <span class="text-[10px] font-bold bg-white/10 px-2 py-0.5 rounded text-gray-200">
-                    {match.channel}
-                  </span>
-                  <span class="flex items-center gap-1 text-red-500 font-black text-[11px] animate-pulse">
-                    <Radio class="w-3 h-3" />
-                    {match.time}
-                  </span>
-                </div>
+              : 'bg-white/5 border-white/10 hover:border-white/20 hover:bg-white/10'
+          }`}
+        >
+          
+          <!-- Match Header -->
+          <div>
+            <div class="flex justify-between items-center text-xs mb-3 pb-2.5 border-b border-white/10">
+              <div class="flex items-center gap-1.5 truncate">
+                {match.isHot && <Flame class="w-3.5 h-3.5 text-primary shrink-0 animate-bounce" />}
+                <span class="font-black text-gray-300 uppercase tracking-wider truncate text-[11px]">{match.league}</span>
               </div>
-
-              <!-- Opponents & Score -->
-              <div class="flex justify-between items-center gap-3 my-2">
-                <div class="flex-1 min-w-0 space-y-1">
-                  <p class="font-extrabold text-white text-sm truncate flex items-center justify-between">
-                    <span>{match.home}</span>
-                    <span class="text-xs font-mono text-gray-400 font-medium ml-2">{match.homeShort}</span>
-                  </p>
-                  <p class="font-extrabold text-white text-sm truncate flex items-center justify-between">
-                    <span>{match.away}</span>
-                    <span class="text-xs font-mono text-gray-400 font-medium ml-2">{match.awayShort}</span>
-                  </p>
-                </div>
-                
-                <div class="bg-black/70 px-3 py-2 rounded-xl border border-white/15 text-center shrink-0 shadow-inner">
-                  <span class="text-primary font-black text-sm tracking-wider">{match.score}</span>
-                </div>
-              </div>
-
-              <!-- Match Events Ticker -->
-              <div class="bg-black/40 px-2.5 py-1.5 rounded-lg text-[11px] text-gray-300 font-mono my-2.5 truncate border border-white/5">
-                {match.events}
+              
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-[10px] font-bold bg-white/10 px-2 py-0.5 rounded text-gray-200">
+                  {match.channel}
+                </span>
+                <span class="flex items-center gap-1 text-red-500 font-black text-[11px] animate-pulse">
+                  <Radio class="w-3 h-3" />
+                  {match.time}
+                </span>
               </div>
             </div>
 
-            <!-- Footer Status & CTA -->
-            <div class="flex justify-between items-center text-[11px] pt-2 border-t border-white/5">
-              <span class="flex items-center gap-1 text-green-400 font-medium">
-                <CheckCircle2 class="w-3 h-3" />
-                <span>Anti-Freeze Server</span>
-              </span>
-              <a 
-                href="/#pricing" 
-                class="text-primary hover:text-white font-extrabold flex items-center gap-1 transition-colors"
-              >
-                <span>Direct Kijken</span>
-                <span>&rarr;</span>
-              </a>
+            <!-- Opponents & Score -->
+            <div class="flex justify-between items-center gap-3 my-2">
+              <div class="flex-1 min-w-0 space-y-1">
+                <p class="font-extrabold text-white text-sm truncate flex items-center justify-between">
+                  <span>{match.home}</span>
+                  <span class="text-xs font-mono text-gray-400 font-medium ml-2">{match.homeShort}</span>
+                </p>
+                <p class="font-extrabold text-white text-sm truncate flex items-center justify-between">
+                  <span>{match.away}</span>
+                  <span class="text-xs font-mono text-gray-400 font-medium ml-2">{match.awayShort}</span>
+                </p>
+              </div>
+              
+              <div class="bg-black/70 px-3 py-2 rounded-xl border border-white/15 text-center shrink-0 shadow-inner">
+                <span class="text-primary font-black text-sm tracking-wider">{match.score}</span>
+              </div>
             </div>
 
+            <!-- Match Events Ticker -->
+            <div class="bg-black/40 px-2.5 py-1.5 rounded-lg text-[11px] text-gray-300 font-mono my-2.5 truncate border border-white/5">
+              {match.events}
+            </div>
           </div>
-        ))}
-      </div>
 
+          <!-- Footer Status & CTA -->
+          <div class="flex justify-between items-center text-[11px] pt-2 border-t border-white/5">
+            <span class="flex items-center gap-1 text-green-400 font-medium">
+              <CheckCircle2 class="w-3 h-3" />
+              <span>Match Center</span>
+            </span>
+            <span class="text-primary font-extrabold flex items-center gap-1">
+              <span>Volgen</span>
+              <span>&rarr;</span>
+            </span>
+          </div>
+
+        </a>
+      ))}
     </div>
-
   </div>
+
+  <style>
+    @keyframes marquee {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        /* Translates exactly one third of the duplicated container (since we appended 3 sets) */
+        transform: translateX(calc(-100% / 3));
+      }
+    }
+    .animate-marquee {
+      animation: marquee 40s linear infinite;
+    }
+    .pause {
+      animation-play-state: paused;
+    }
+  </style>
 </section>

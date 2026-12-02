@@ -6,11 +6,33 @@ import FloatingWhatsApp from '../../components/FloatingWhatsApp.astro';
 import { getCollection } from 'astro:content';
 import { BookOpen, ArrowRight, Clock } from 'lucide-astro';
 
-// Fetch all guides from the content collection
-const guides = await getCollection('guides');
+// Fetch all guides sorted newest first
+const guides = (await getCollection('guides')).sort((a: any, b: any) => {
+  const dateA = a.data.pubDate ? new Date(a.data.pubDate).getTime() : 0;
+  const dateB = b.data.pubDate ? new Date(b.data.pubDate).getTime() : 0;
+  return dateB - dateA;
+});
+
+const collectionSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Pandora IPTV Handleidingen & Kennisbank",
+  "description": "Stap-voor-stap installatiehandleidingen en gidsen voor Pandora IPTV in Nederland.",
+  "url": "https://pandoraiptv-nl.com/guides/",
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": guides.map((g: any, index: number) => ({
+      "@type": "ListItem",
+      "position": index + 1,
+      "url": `https://pandoraiptv-nl.com/guides/${g.slug}/`,
+      "name": g.data.title
+    }))
+  }
+};
 ---
 
 <Layout title="IPTV Handleidingen & Gidsen | Pandora IPTV Nederland" description="Stap-voor-stap installatiehandleidingen voor het instellen van Pandora IPTV op Smart TV, Android Box, Apple TV, iPhone en PC.">
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(collectionSchema)} />
   <StickyHeader />
   
   <main class="pt-32 pb-24 min-h-[75vh] relative overflow-hidden">
@@ -56,7 +78,7 @@ const guides = await getCollection('guides');
               
               <div class="p-6 md:p-8">
                 <h2 class="text-xl md:text-2xl font-bold text-white mb-3 group-hover:text-primary transition-colors leading-snug">
-                  <a href={`/guides/${guide.slug}`}>
+                  <a href={`/guides/${guide.slug}/`}>
                     {guide.data.title}
                   </a>
                 </h2>
@@ -68,7 +90,7 @@ const guides = await getCollection('guides');
 
             <div class="px-6 pb-6 md:px-8 md:pb-8 pt-0">
               <a 
-                href={`/guides/${guide.slug}`} 
+                href={`/guides/${guide.slug}/`} 
                 class="inline-flex items-center gap-2 text-primary font-bold text-sm group-hover:text-white transition-colors"
               >
                 <span>Bekijk Volledige Handleiding</span>

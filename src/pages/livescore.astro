@@ -1,0 +1,163 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StickyHeader from '../components/StickyHeader.astro';
+import Footer from '../components/Footer.astro';
+import { Trophy, Activity, ArrowLeft } from 'lucide-astro';
+
+// We can reuse the liveMatches array for the Match Center.
+const liveMatches = [
+  {
+    league: "Eredivisie (De Klassieker)",
+    category: "football",
+    home: "Feyenoord",
+    homeLogo: "https://upload.wikimedia.org/wikipedia/en/thumb/5/5c/Feyenoord_logo.svg/120px-Feyenoord_logo.svg.png",
+    away: "AFC Ajax",
+    awayLogo: "https://upload.wikimedia.org/wikipedia/en/thumb/7/79/Ajax_Amsterdam.svg/120px-Ajax_Amsterdam.svg.png",
+    score: "2 - 1",
+    time: "76'",
+    status: "LIVE",
+    channel: "ESPN 1 UHD",
+    events: ["⚽ 32' Paixão", "⚽ 54' Taylor", "⚽ 68' Giménez"],
+    isHot: true
+  },
+  {
+    league: "Formule 1 — Dutch GP Zandvoort",
+    category: "f1",
+    home: "M. Verstappen",
+    homeLogo: "https://upload.wikimedia.org/wikipedia/en/thumb/6/69/Red_Bull_Racing_logo.svg/200px-Red_Bull_Racing_logo.svg.png",
+    away: "L. Norris",
+    awayLogo: "https://upload.wikimedia.org/wikipedia/en/thumb/5/53/McLaren_Racing_logo.svg/200px-McLaren_Racing_logo.svg.png",
+    score: "Lap 58",
+    time: "LIVE",
+    status: "4K HDR",
+    channel: "Viaplay F1",
+    events: ["⏱️ Snelste Ronde: Verstappen 1:12.861", "⚠️ Gele Vlag Sector 2"],
+    isHot: true
+  },
+  {
+    league: "UEFA Champions League",
+    category: "football",
+    home: "Real Madrid",
+    homeLogo: "https://upload.wikimedia.org/wikipedia/en/thumb/5/56/Real_Madrid_CF.svg/120px-Real_Madrid_CF.svg.png",
+    away: "Manchester City",
+    awayLogo: "https://upload.wikimedia.org/wikipedia/en/thumb/e/eb/Manchester_City_FC_badge.svg/120px-Manchester_City_FC_badge.svg.png",
+    score: "2 - 2",
+    time: "83'",
+    status: "LIVE 4K",
+    channel: "Ziggo Sport 4K",
+    events: ["⚽ 14' Haaland", "⚽ 22' Bellingham", "⚽ 61' Vini Jr", "⚽ 74' Foden"],
+    isHot: true
+  },
+  {
+    league: "Eredivisie Topper",
+    category: "football",
+    home: "PSV",
+    homeLogo: "https://upload.wikimedia.org/wikipedia/en/thumb/0/05/PSV_Eindhoven.svg/120px-PSV_Eindhoven.svg.png",
+    away: "AZ Alkmaar",
+    awayLogo: "https://upload.wikimedia.org/wikipedia/en/thumb/e/e0/AZ_Alkmaar.svg/120px-AZ_Alkmaar.svg.png",
+    score: "3 - 1",
+    time: "64'",
+    status: "LIVE",
+    channel: "ESPN 2",
+    events: ["⚽ 18' De Jong", "⚽ 33' Pavlidis", "⚽ 41' Bakayoko", "⚽ 59' Til"],
+    isHot: false
+  }
+];
+---
+
+<Layout title="Live Match Center - Pandora IPTV" description="Volg de actuele live sportwedstrijden in 4K via het Pandora IPTV Match Center.">
+  <StickyHeader />
+  
+  <main class="min-h-screen bg-background pt-32 pb-20 relative overflow-hidden">
+    <!-- Ambient Background -->
+    <div class="absolute top-0 inset-x-0 h-96 bg-gradient-to-b from-primary/10 to-transparent pointer-events-none"></div>
+    <div class="absolute -top-40 right-1/4 w-[600px] h-[350px] bg-red-600/10 blur-[160px] pointer-events-none"></div>
+
+    <div class="container mx-auto px-4 max-w-5xl relative z-10">
+      
+      <!-- Back Link & Header -->
+      <a href="/" class="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors text-sm font-medium mb-8">
+        <ArrowLeft class="w-4 h-4" />
+        Terug naar Home
+      </a>
+
+      <div class="flex items-center gap-4 mb-12">
+        <div class="p-3 bg-red-500/10 rounded-2xl border border-red-500/20">
+          <Activity class="w-8 h-8 text-primary animate-pulse" />
+        </div>
+        <div>
+          <h1 class="text-3xl md:text-5xl font-black text-white tracking-tight">Live Match Center</h1>
+          <p class="text-gray-400 mt-2">Actuele tussenstanden & premium streams</p>
+        </div>
+      </div>
+
+      <!-- Match Center Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {liveMatches.map((match) => (
+          <div class={`p-6 rounded-3xl border transition-all flex flex-col justify-between ${
+            match.isHot 
+              ? 'bg-gradient-to-br from-white/[0.08] to-primary/10 border-primary/40 shadow-[0_0_25px_rgba(174,28,40,0.18)]' 
+              : 'bg-white/5 border-white/10'
+          }`}>
+            
+            <div class="flex justify-between items-center text-xs mb-6 pb-4 border-b border-white/10">
+              <span class="font-black text-gray-300 uppercase tracking-wider">{match.league}</span>
+              <span class="flex items-center gap-1 text-red-500 font-black text-xs animate-pulse bg-red-500/10 px-2 py-1 rounded">
+                <Activity class="w-3 h-3" />
+                {match.time}
+              </span>
+            </div>
+
+            <div class="flex items-center justify-between mb-8">
+              <!-- Home Team -->
+              <div class="flex flex-col items-center text-center w-1/3">
+                <div class="w-16 h-16 rounded-full bg-white/10 p-3 flex items-center justify-center mb-3 shadow-inner">
+                  <img src={match.homeLogo} alt={match.home} class="w-full h-full object-contain" />
+                </div>
+                <span class="font-extrabold text-white text-sm">{match.home}</span>
+              </div>
+
+              <!-- Score -->
+              <div class="flex flex-col items-center justify-center w-1/3">
+                <div class="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">
+                  {match.score}
+                </div>
+                <span class="text-[10px] uppercase font-bold text-gray-400 mt-2 bg-white/5 px-2 py-0.5 rounded">
+                  {match.channel}
+                </span>
+              </div>
+
+              <!-- Away Team -->
+              <div class="flex flex-col items-center text-center w-1/3">
+                <div class="w-16 h-16 rounded-full bg-white/10 p-3 flex items-center justify-center mb-3 shadow-inner">
+                  <img src={match.awayLogo} alt={match.away} class="w-full h-full object-contain" />
+                </div>
+                <span class="font-extrabold text-white text-sm">{match.away}</span>
+              </div>
+            </div>
+
+            <!-- Events List -->
+            <div class="bg-black/30 rounded-xl p-4 border border-white/5 mb-6 space-y-2">
+              {match.events.map(event => (
+                <div class="text-xs text-gray-300 font-mono flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white/20"></span>
+                  {event}
+                </div>
+              ))}
+            </div>
+
+            <!-- CTA -->
+            <a href="/#pricing" class="w-full py-3.5 bg-white/10 hover:bg-primary text-white text-sm font-black uppercase tracking-wider rounded-xl transition-colors text-center shadow-lg hover:shadow-primary/25 border border-white/10 hover:border-transparent flex justify-center items-center gap-2">
+              <Trophy class="w-4 h-4" />
+              Kijk Live op Pandora
+            </a>
+
+          </div>
+        ))}
+      </div>
+
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

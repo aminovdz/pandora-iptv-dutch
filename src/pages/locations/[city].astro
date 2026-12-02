@@ -43,7 +43,7 @@ const schema = {
 };
 ---
 
-<Layout title={title} description={description}>
+<Layout title={title} description={description} robots="noindex, follow">
   <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
   <StickyHeader />
   

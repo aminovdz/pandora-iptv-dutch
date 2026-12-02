@@ -141,4 +141,4 @@ Ja, zolang je een stabiele internetverbinding hebt op je vakantieadres of hotel,
 
 Heb je vragen over het instellen van jouw Apple TV of iPhone?
 
-Stuur ons direct een berichtje via **WhatsApp (+1 803-658-2620)**. Ons support team staat 24/7 paraat om je te begeleiden!
+Stuur ons direct een berichtje via **WhatsApp (+213 550-592-200)**. Ons support team staat 24/7 paraat om je te begeleiden!

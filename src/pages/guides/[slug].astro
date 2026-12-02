@@ -28,10 +28,55 @@ const { Content } = await entry.render();
 
 const formattedDate = entry.data.pubDate 
   ? new Date(entry.data.pubDate).toLocaleDateString('nl-NL', { year: 'numeric', month: 'long', day: 'numeric' })
-  : 'Augustus 2026';
+  : 'December 2026';
+
+const canonicalGuideUrl = `https://pandoraiptv-nl.com/guides/${slug}/`;
+const publishedISO = entry.data.pubDate ? new Date(entry.data.pubDate).toISOString() : undefined;
+const modifiedISO = entry.data.updatedDate ? new Date(entry.data.updatedDate).toISOString() : publishedISO;
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": entry.data.title,
+  "description": entry.data.description,
+  "image": entry.data.heroImage ? `https://pandoraiptv-nl.com${entry.data.heroImage}` : "https://pandoraiptv-nl.com/og-image.webp",
+  "mainEntityOfPage": canonicalGuideUrl,
+  ...(publishedISO ? { "datePublished": publishedISO } : {}),
+  ...(modifiedISO ? { "dateModified": modifiedISO } : {}),
+  "author": {
+    "@type": "Organization",
+    "name": "Pandora IPTV Nederland",
+    "url": "https://pandoraiptv-nl.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Pandora IPTV Nederland",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://pandoraiptv-nl.com/logo.webp"
+    }
+  }
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://pandoraiptv-nl.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Kennisbank", "item": "https://pandoraiptv-nl.com/guides/" },
+    { "@type": "ListItem", "position": 3, "name": entry.data.title, "item": canonicalGuideUrl }
+  ]
+};
 ---
 
-<Layout title={`${entry.data.title} | Pandora IPTV`} description={entry.data.description}>
+<Layout
+  title={`${entry.data.title} | Pandora IPTV`}
+  description={entry.data.description}
+  image={entry.data.heroImage}
+  ogType="article"
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
   <StickyHeader />
   
   <main class="pt-32 pb-24 relative overflow-hidden">
@@ -46,7 +91,7 @@ const formattedDate = entry.data.pubDate
       <nav class="flex items-center gap-2 text-xs md:text-sm text-gray-400 mb-8 overflow-x-auto whitespace-nowrap pb-2">
         <a href="/" class="hover:text-white transition-colors">Home</a>
         <ChevronRight class="w-3.5 h-3.5 text-gray-600 shrink-0" />
-        <a href="/guides" class="hover:text-white transition-colors">Kennisbank</a>
+        <a href="/guides/" class="hover:text-white transition-colors">Kennisbank</a>
         <ChevronRight class="w-3.5 h-3.5 text-gray-600 shrink-0" />
         <span class="text-primary font-semibold truncate max-w-[280px] md:max-w-none">{entry.data.title}</span>
       </nav>
@@ -134,13 +179,13 @@ const formattedDate = entry.data.pubDate
               Onze technische ondersteuning helpt je graag stap-voor-stap live via WhatsApp. We kunnen de koppeling ook op afstand uitvoeren.
             </p>
             <a 
-              href="https://wa.me/18036582620" 
+              href="https://wa.me/213550592200" 
               target="_blank" 
               rel="noopener noreferrer"
               class="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold rounded-xl shadow-lg transition-all hover:scale-105"
             >
               <MessageCircle class="w-5 h-5" />
-              <span>Direct Hulp via WhatsApp (+1 803-658-2620)</span>
+              <span>Direct Hulp via WhatsApp (+213 550-592-200)</span>
             </a>
           </div>
 
@@ -185,7 +230,7 @@ const formattedDate = entry.data.pubDate
             </ul>
 
             <a 
-              href="https://wa.me/18036582620?text=Hallo!%20Ik%20wil%20graag%20het%20Pandora%20IPTV%2012%20Maanden%20pakket%20(%E2%82%AC35)%20bestellen."
+              href="https://wa.me/213550592200?text=Hallo!%20Ik%20wil%20graag%20het%20Pandora%20IPTV%2012%20Maanden%20pakket%20(%E2%82%AC35)%20bestellen."
               target="_blank"
               rel="noopener noreferrer"
               class="w-full py-3.5 bg-primary hover:bg-primary/90 text-white font-extrabold rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 text-sm hover:scale-[1.02]"
@@ -204,7 +249,7 @@ const formattedDate = entry.data.pubDate
             <div class="space-y-3">
               {otherGuides.map((guide: any) => (
                 <a 
-                  href={`/guides/${guide.slug}`}
+                  href={`/guides/${guide.slug}/`}
                   class="block p-3 bg-white/5 hover:bg-white/10 border border-white/5 hover:border-primary/40 rounded-xl transition-all group"
                 >
                   <p class="text-sm font-bold text-white group-hover:text-primary transition-colors line-clamp-2">

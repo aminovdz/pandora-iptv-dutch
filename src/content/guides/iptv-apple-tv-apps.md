@@ -5,8 +5,6 @@ pubDate: "2026-09-19"
 heroImage: "/images/guide-apple.jpg"
 ---
 
-# IPTV op Apple TV: Installatie en Beste Apps
-
 De Apple TV is een van de krachtigste en soepelste mediaspelers op de markt. Het strakke tvOS ecosysteem maakt het een fantastisch apparaat voor streaming. Maar hoe kijk je **IPTV op een Apple TV**? In deze gids leggen we het precies uit en bespreken we de beste apps.
 
 ## Waarom Apple TV perfect is voor IPTV

@@ -5,8 +5,6 @@ pubDate: "2026-09-19"
 heroImage: "/images/multidevice-streaming.jpg"
 ---
 
-# Wat is IPTV en Hoe Werkt Het Precies?
-
 De manier waarop we televisie kijken is de afgelopen jaren drastisch veranderd. Schotels en dikke coaxkabels maken steeds vaker plaats voor streaming via het internet. Maar **wat is IPTV precies**, en hoe verschilt het van traditionele tv of diensten als Netflix?
 
 ## De betekenis van IPTV

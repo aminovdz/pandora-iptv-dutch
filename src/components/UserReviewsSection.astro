@@ -34,17 +34,28 @@ const reviews = [
 const schemaData = {
   "@context": "https://schema.org",
   "@type": "Product",
-  "name": "Pandora IPTV Abonnement",
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "reviewCount": "1048"
+  "name": "Pandora IPTV Nederland Abonnement",
+  "description": "4K en Full HD IPTV abonnement voor Nederland met live sport, films en series.",
+  "image": "https://pandoraiptv-nl.com/og-image.webp",
+  "brand": {
+    "@type": "Brand",
+    "name": "Pandora IPTV"
+  },
+  "offers": {
+    "@type": "AggregateOffer",
+    "priceCurrency": "EUR",
+    "lowPrice": "5.00",
+    "highPrice": "35.00",
+    "offerCount": 4,
+    "availability": "https://schema.org/InStock",
+    "url": "https://pandoraiptv-nl.com/#pricing"
   },
   "review": reviews.map(r => ({
     "@type": "Review",
     "reviewRating": {
       "@type": "Rating",
-      "ratingValue": r.rating.toString()
+      "ratingValue": r.rating.toString(),
+      "bestRating": "5"
     },
     "author": {
       "@type": "Person",
@@ -95,7 +106,7 @@ const schemaData = {
     </div>
     
     <div class="mt-12 text-center">
-      <a href="/pandora-iptv-review" class="inline-flex items-center gap-2 text-primary hover:text-white font-semibold transition-colors">
+      <a href="/pandora-iptv-review/" class="inline-flex items-center gap-2 text-primary hover:text-white font-semibold transition-colors">
         Bekijk alle onafhankelijke reviews &rarr;
       </a>
     </div>
